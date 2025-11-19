@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZOF Solver</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('templates_static', filename='index.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Zero of Functions (ZOF) Solver</h1>
+
+      <form id="zof-form">
+        <label for="method">Select Method:</label>
+        <select id="method" name="method" onchange="toggleMethodParams()">
+          <option value="bisection">Bisection Method</option>
+          <option value="regula_falsi">
+            Regula Falsi (False Position) Method
+          </option>
+          <option value="secant">Secant Method</option>
+          <option value="newton_raphson">Newton-Raphson Method</option>
+          <option value="fixed_point_iteration">
+            Fixed Point Iteration Method
+          </option>
+          <option value="modified_secant">Modified Secant Method</option>
+        </select>
+
+        <label for="function">Function f(x):</label>
+        <input
+          type="text"
+          id="function"
+          name="function"
+          placeholder="e.g., x**2 - 2"
+          required
+        />
+
+        <div id="method-specific-params">
+          <div id="bisection-params" class="method-params">
+            <h2>Bisection Method Parameters</h2>
+            <label for="bisection_a">Initial Guess 'a':</label>
+            <input type="number" id="bisection_a" step="any" value="0" />
+            <label for="bisection_b">Initial Guess 'b':</label>
+            <input type="number" id="bisection_b" step="any" value="2" />
+          </div>
+
+          <div id="regula_falsi-params" class="method-params hidden">
+            <h2>Regula Falsi Method Parameters</h2>
+            <label for="regula_falsi_a">Initial Guess 'a':</label>
+            <input type="number" id="regula_falsi_a" step="any" value="0" />
+            <label for="regula_falsi_b">Initial Guess 'b':</label>
+            <input type="number" id="regula_falsi_b" step="any" value="2" />
+          </div>
+
+          <div id="secant-params" class="method-params hidden">
+            <h2>Secant Method Parameters</h2>
+            <label for="secant_x0">Initial Guess 'x0':</label>
+            <input type="number" id="secant_x0" step="any" value="1" />
+            <label for="secant_x1">Second Initial Guess 'x1':</label>
+            <input type="number" id="secant_x1" step="any" value="2" />
+          </div>
+
+          <div id="newton_raphson-params" class="method-params hidden">
+            <h2>Newton-Raphson Method Parameters</h2>
+            <label for="newton_raphson_x0">Initial Guess 'x0':</label>
+            <input
+              type="number"
+              id="newton_raphson_x0"
+              step="any"
+              value="1.5"
+            />
+            <label for="derivative">Derivative f'(x):</label>
+            <input type="text" id="derivative" placeholder="e.g., 2*x" />
+          </div>
+
+          <div id="fixed_point_iteration-params" class="method-params hidden">
+            <h2>Fixed Point Iteration Method Parameters</h2>
+            <label for="fixed_point_x0">Initial Guess 'x0':</label>
+            <input type="number" id="fixed_point_x0" step="any" value="1.5" />
+            <label for="g_function">g(x) function (from x = g(x)):</label>
+            <input
+              type="text"
+              id="g_function"
+              placeholder="e.g., math.sqrt(2*x) for x**2 - 2"
+            />
+          </div>
+
+          <div id="modified_secant-params" class="method-params hidden">
+            <h2>Modified Secant Method Parameters</h2>
+            <label for="modified_secant_x0">Initial Guess 'x0':</label>
+            <input
+              type="number"
+              id="modified_secant_x0"
+              step="any"
+              value="1.5"
+            />
+            <label for="delta">Delta (perturbation):</label>
+            <input type="number" id="delta" step="any" value="0.01" />
+          </div>
+        </div>
+
+        <label for="tolerance">Tolerance:</label>
+        <input
+          type="number"
+          id="tolerance"
+          name="tolerance"
+          step="any"
+          value="0.000001"
+          required
+        />
+
+        <label for="max_iterations">Max Iterations:</label>
+        <input
+          type="number"
+          id="max_iterations"
+          name="max_iterations"
+          value="100"
+          required
+        />
+
+        <button type="submit">Solve</button>
+      </form>
+
+      <div id="results">
+        <h2>Results</h2>
+        <p id="final-root"></p>
+        <p id="final-error"></p>
+        <p id="iterations-executed"></p>
+        <div id="iteration-details"></div>
+        <p class="error-message" id="error-message"></p>
+      </div>
+    </div>
+
+    <script src="{{ url_for('templates_static', filename='index.js') }}"></script>
+  </body>
+</html>
